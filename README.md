@@ -1,4 +1,4 @@
-landcare sampling
+Spatial stratified sampling
 =================
 
 [![manaakiwhenua-standards](https://github.com/manaakiwhenua/spatial-stratified-sampling/workflows/manaakiwhenua-standards/badge.svg)](https://github.com/manaakiwhenua/manaakiwhenua-standards)
