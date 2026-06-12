@@ -1,6 +1,8 @@
 landcare sampling
 =================
 
+[![manaakiwhenua-standards](https://github.com/manaakiwhenua/spatial-stratified-sampling/workflows/manaakiwhenua-standards/badge.svg)](https://github.com/manaakiwhenua/manaakiwhenua-standards)
+
 Utilities for creating a (validated) stratified sample from a GeoDataFrame and preparing it for manual map-accuracy checks.
 
 How it works
