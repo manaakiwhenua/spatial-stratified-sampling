@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatial-stratified-sampling"
+version = "0.1.0"
+description = "Draw a validated stratified sample from a vector dataset and prepare it for manual map-accuracy review"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Richard Law", email = "richard.m.law@gmail.com" },
+]
+requires-python = ">=3.9"
+dependencies = [
+    "geopandas>=0.14",
+    "pandas>=2.0",
+    "numpy>=1.26",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+
+[project.scripts]
+stratified-sample = "stratified_sample:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+py-modules = ["stratified_sample"]

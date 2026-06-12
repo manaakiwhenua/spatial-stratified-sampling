@@ -27,23 +27,37 @@ The combined sample is then passed through `map_accuracy_prep` (adds
 `mapped`/`truth`/`checked`/`comment` columns for review) and `sample_group`
 (splits the output into `--n-groups` review batches).
 
-Requirements
+Installation
 ------------
-Python 3.9+ and the packages listed in `requirements.txt` (geopandas, pandas, numpy):
+Requires Python 3.9+. Once published, install from PyPI:
 
 ```bash
-pip install -r requirements.txt
+pip install spatial-stratified-sampling
 ```
+
+This installs the `stratified-sample` command-line tool. To install from a
+local clone instead (e.g. for development), run `pip install -e .` (or
+`pip install -e ".[dev]"` to also pull in test dependencies) from the
+project root. Alternatively, install just the runtime dependencies with
+`pip install -r requirements.txt` and run `python stratified_sample.py`
+directly without installing the package.
 
 geopandas depends on GDAL/GEOS/PROJ; if `pip install` fails to build these,
 installing geopandas via conda/mamba (e.g. `conda install -c conda-forge geopandas`)
-is usually easier.
+is usually easier — install the remaining dependencies afterwards.
 
 Usage
 -----
-Run the main script with named flags:
+Run with named flags, either via the installed command or the script directly
+(equivalent):
 
 ```bash
+stratified-sample \
+  --input input.gpkg \
+  --output output.gpkg \
+  --groupby-column lu_coden \
+  --n-groups 3
+
 python stratified_sample.py \
   --input input.gpkg \
   --output output.gpkg \
@@ -51,7 +65,7 @@ python stratified_sample.py \
   --n-groups 3
 ```
 
-See `python stratified_sample.py --help` for full details, or the examples below.
+See `stratified-sample --help` for full details, or the examples below.
 
 Key options
 - `--input` / `-i` (required): input vector (GeoPackage, Shapefile, etc.)
@@ -162,6 +176,6 @@ In addition to the sampled features' original attributes, the output contains:
 Tests
 -----
 ```bash
-pip install -r requirements-dev.txt
+pip install -e ".[dev]"
 pytest
 ```
