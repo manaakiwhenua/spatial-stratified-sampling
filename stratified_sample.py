@@ -25,7 +25,7 @@ def stratified_sample_validated(
 
     samples = []
 
-    for class_val in sorted(df[groupby_column].unique()):
+    for class_val in sorted(df[groupby_column].unique(), key=str):
         group_df = df[df[groupby_column] == class_val]
         N = len(group_df)
 
