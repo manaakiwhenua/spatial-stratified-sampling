@@ -25,7 +25,7 @@ def stratified_sample_validated(
 
     samples = []
 
-    for class_val in df[groupby_column].unique():
+    for class_val in sorted(df[groupby_column].unique()):
         group_df = df[df[groupby_column] == class_val]
         N = len(group_df)
 
@@ -50,8 +50,18 @@ def stratified_sample_validated(
                 weights = np.log1p(weights)
             elif fractional_power is not None:
                 weights = weights ** fractional_power
-
-        sampled = group_df.sample(n=n, weights=weights, random_state=random_state)
+            # pandas.sample() with replace=False rejects any weight distribution
+            # where a single weight exceeds 1/n, even after our own normalization,
+            # because its internal renormalization can push a borderline weight over
+            # the limit. Use numpy's Generator.choice directly — it handles arbitrary
+            # weight distributions without this constraint.
+            w = weights.values.astype(float)
+            w /= w.sum()
+            rng = np.random.default_rng(random_state)
+            idx = rng.choice(len(group_df), size=n, replace=False, p=w)
+            sampled = group_df.iloc[idx]
+        else:
+            sampled = group_df.sample(n=n, random_state=random_state)
         samples.append(sampled)
         print(f"  {class_val}: {len(sampled)} of {N}", file=sys.stderr)
 
@@ -190,6 +200,7 @@ def main(argv=None) -> int:
 
     df = map_accuracy_prep(df, args.groupby_column)
     df = sample_group(df, args.n_groups)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     df.to_file(args.output)
     print(f"Wrote {len(df)} features to {args.output}", file=sys.stderr)
     return 0
