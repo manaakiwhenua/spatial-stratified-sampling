@@ -146,6 +146,10 @@ def parse_args(argv=None) -> argparse.Namespace:
         help="Do not split multipart geometries into single-part features "
              "before sampling"
     )
+    parser.add_argument(
+        "--ignore-null-groups", action="store_true",
+        help="Exclude rows where --groupby-column is null or an empty/whitespace string"
+    )
 
     args = parser.parse_args(argv)
 
@@ -173,6 +177,13 @@ def main(argv=None) -> int:
     if args.bias_column not in (None, "area") and args.bias_column not in df.columns:
         print(f"--bias-column {args.bias_column!r} not found in {args.input}", file=sys.stderr)
         return 1
+
+    if args.ignore_null_groups:
+        null_mask = df[args.groupby_column].isna() | (df[args.groupby_column].astype(str).str.strip() == "")
+        n_dropped = null_mask.sum()
+        if n_dropped:
+            print(f"Ignoring {n_dropped} rows with null/empty '{args.groupby_column}'", file=sys.stderr)
+        df = df[~null_mask]
 
     if not args.no_explode:
         df = df.explode(column=None, ignore_index=False, index_parts=False)
